@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memoria, Verdad y Justicia - 24 de Marzo</title>
+    <style>
+        :root {
+            --bg: #050b14; 
+            --arg-celeste: #74acdf;
+            --arg-oro: #f6b40e;
+            --text-card: #1a1a1a;
+            --gris-sub: #8b949e;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #e6edf3;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER CON SOL Y AURA AJUSTADOS --- */
+        .header-sun {
+            height: clamp(300px, 45vh, 450px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: radial-gradient(circle, #0d1b30 0%, #050b14 100%);
+            padding: 20px;
+        }
+
+        .sol {
+            width: 70px;
+            height: 70px;
+            background: var(--arg-oro);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 45px var(--arg-oro);
+            animation: pulse 4s infinite ease-in-out;
+            margin-bottom: 50px;
+        }
+
+        .sol::after {
+            content: '';
+            position: absolute;
+            top: -10px; left: -10px; right: -10px; bottom: -10px;
+            border-radius: 50%; border: 2px solid var(--arg-oro);
+            opacity: 0.3; 
+            animation: aura-expand 4s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 35px var(--arg-oro); }
+            50% { transform: scale(1.15); box-shadow: 0 0 70px var(--arg-oro); }
+        }
+
+        @keyframes aura-expand {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(2.8); opacity: 0; }
+        }
+
+        .main-title {
+            color: var(--arg-celeste);
+            font-size: clamp(2rem, 8vw, 4.2rem);
+            text-transform: uppercase;
+            letter-spacing: clamp(3px, 2vw, 10px);
+            margin: 0; text-align: center;
+        }
+
+        /* --- TARJETAS --- */
+        .container { width: 95%; max-width: 1100px; margin: auto; padding-bottom: 50px; }
+        
+        .tema-card {
+            background-color: #ffffff;
+            color: var(--text-card);
+            padding: clamp(20px, 5vw, 40px);
+            border-radius: 25px;
+            margin: 60px 0;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+        }
+
+        h2 { 
+            color: var(--bg);
+            border-left: 6px solid var(--arg-celeste); 
+            padding-left: 15px; 
+            font-size: clamp(1.4rem, 5vw, 2.5rem);
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        h2:hover { transform: translateX(15px); color: var(--arg-celeste); }
+
+        .texto-largo { text-align: justify; font-size: clamp(1rem, 2vw, 1.15rem); margin-bottom: 30px; }
+
+        /* --- CARRUSEL --- */
+        .carousel-box { display: flex; align-items: center; gap: 10px; }
+        .track-container { overflow: hidden; width: 100%; border-radius: 12px; background: #f4f4f4; }
+        .track { display: flex; transition: 0.7s cubic-bezier(0.23, 1, 0.32, 1); gap: 15px; padding: 15px; }
+        
+        .img-item { 
+            min-width: calc(100% / 6 - 13px); height: 140px; 
+            cursor: pointer; border-radius: 8px; overflow: hidden; 
+            border: 2px solid transparent; transition: 0.3s; 
+        }
+        @media (max-width: 1024px) { .img-item { min-width: calc(100% / 4 - 13px); } }
+        @media (max-width: 650px) { .img-item { min-width: calc(100% / 2 - 13px); height: 110px; } }
+
+        .img-item img { width: 100%; height: 100%; object-fit: cover; }
+        .img-item:hover { border-color: var(--arg-celeste); transform: scale(1.08); }
+
+        .btn-nav { background: none; border: none; color: var(--bg); font-size: 3rem; cursor: pointer; opacity: 0.6; transition: 0.3s; }
+        .btn-nav:hover { opacity: 1; color: var(--arg-celeste); }
+
+        /* --- BOTONES VIDEO CENTRADOS --- */
+        .video-container { margin-top: 35px; display: flex; justify-content: center; }
+        .video-link {
+            display: inline-block;
+            background-color: var(--bg);
+            color: #fff;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            text-align: center;
+        }
+        .video-link:hover { background: var(--arg-celeste); transform: translateY(-5px); }
+
+        /* --- MARQUESINA --- */
+        .marquesina-container { margin-top: 40px; padding: 12px 0; overflow: hidden; border-top: 1px solid #eee; }
+        .marquesina-texto {
+            display: inline-block;
+            white-space: nowrap;
+            color: var(--arg-celeste);
+            font-weight: 800;
+            font-size: 1rem;
+            text-transform: uppercase;
+            animation-play-state: paused;
+        }
+        
+        .animate-scroll {
+            animation: scroll-text 20s linear infinite;
+            animation-play-state: running !important;
+        }
+
+        @keyframes scroll-text {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #03070d;
+            padding: 70px 20px;
+            text-align: center;
+            border-top: 3px solid var(--arg-celeste);
+        }
+        .linea-1 { color: var(--arg-celeste); font-size: clamp(1.2rem, 5vw, 1.6rem); font-weight: bold; margin-bottom: 25px; display: block; }
+        .linea-2, .linea-3 { color: var(--gris-sub); font-size: 0.95rem; margin: 8px 0; display: block; }
+
+        .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:1000; justify-content:center; align-items:center; }
+        .modal img { max-width: 90%; max-height: 85%; border: 4px solid #fff; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<header class="header-sun">
+    <div class="sol"></div>
+    <h1 class="main-title">Memoria, Verdad y Justicia</h1>
+</header>
+
+<div class="container">
+
+    <!-- 1. CAUSAS -->
+    <article class="tema-card">
+        <h2>Causas del Golpe de Estado</h2>
+        <p class="texto-largo">El golpe de Estado del 24 de marzo de 1976 no fue un hecho aislado, sino el resultado de un proceso complejo de erosión democrática y una estrategia continental conocida como el Plan Cóndor. Hacia mediados de la década de 1970, la Argentina se encontraba sumida en una profunda crisis política tras la muerte de Juan Domingo Perón. La incapacidad de su sucesora, María Estela Martínez, para contener la inflación desbordante, los conflictos sindicales y la creciente violencia política entre grupos de izquierda y organizaciones paramilitares como la Triple A, generó un clima de inestabilidad que las Fuerzas Armadas capitalizaron para justificar su intervención. El "Proceso de Reorganización Nacional" se presentó falsamente como una solución al caos, pero en realidad respondía a intereses económicos de sectores dominantes que buscaban desarticular el movimiento obrero y el Estado benefactor. Bajo la doctrina de la Seguridad Nacional, se instaló la idea de un "enemigo interno" que debía ser aniquilado. Las causas económicas también fueron determinantes: el modelo de industrialización por sustitución de importaciones estaba en pugna con los intereses financieros globales. Los grupos económicos concentrados promovieron la ruptura institucional para implementar políticas de liberalización extrema que habrían sido imposibles de aplicar bajo un régimen democrático. Así, el 24 de marzo se consumó el quebrantamiento definitivo de la Constitución Nacional, iniciando la etapa más oscura de nuestra historia contemporánea.</p>
+        <div class="carousel-box">
+            <button class="btn-nav" onclick="slide('track1', -1)">&#10094;</button>
+            <div class="track-container"><div class="track" id="track1"></div></div>
+            <button class="btn-nav" onclick="slide('track1', 1)">&#10095;</button>
+        </div>
+        <div class="video-container"><a href="https://www.youtube.com/watch?v=4B53OE_KSK0" target="_blank" class="video-link">CONTEXTO HISTÓRICO: EL PLAN CÓNDOR</a></div>
+        <div class="marquesina-container"><div class="marquesina-texto">30.000 razones para no olvidar • Memoria Activa • Verdad y Justicia • 24 de Marzo</div></div>
+    </article>
+
+    <!-- 2. CONSECUENCIAS ECONÓMICAS -->
+    <article class="tema-card">
+        <h2>Consecuencias Económicas</h2>
+        <p class="texto-largo">La dictadura militar implementó un plan económico bajo el mando de José Alfredo Martínez de Hoz que cambió estructuralmente la fisonomía de la Argentina, pasando de un modelo productivo a uno de especulación financiera. Las consecuencias fueron devastadoras y sus efectos se sienten hasta el presente. Se llevó a cabo una apertura indiscriminada de las importaciones que provocó el cierre de miles de fábricas y una desindustrialización sin precedentes. El salario real de los trabajadores cayó drásticamente, perdiendo casi un 40% de su poder adquisitivo en los primeros años. Sin embargo, el legado más pesado fue la deuda externa, que se multiplicó por seis, pasando de casi 8.000 millones de dólares en 1976 a más de 45.000 millones en 1983. Gran parte de esta deuda fue contraída por empresas privadas y luego estatizada, transfiriendo la carga del pago a todo el pueblo argentino. La reforma financiera de 1977 eliminó los controles al movimiento de capitales, fomentando la "patria financiera" y la fuga de divisas. La pobreza, que históricamente había sido baja en Argentina, comenzó a escalar a niveles de dos dígitos. Este plan no fue un error de cálculo, sino un diseño sistemático para disciplinar a la clase trabajadora a través del desempleo y el miedo, garantizando la concentración de la riqueza en pocas manos y la subordinación del país a los organismos internacionales de crédito.</p>
+        <div class="carousel-box">
+            <button class="btn-nav" onclick="slide('track2', -1)">&#10094;</button>
+            <div class="track-container"><div class="track" id="track2"></div></div>
+            <button class="btn-nav" onclick="slide('track2', 1)">&#10095;</button>
+        </div>
+        <div class="video-container"><a href="https://www.youtube.com/watch?v=0PqxoAeJ48k" target="_blank" class="video-link">DOCUMENTAL: EL SAQUEO DE LA NACIÓN</a></div>
+        <div class="marquesina-container"><div class="marquesina-texto">Estatización de la deuda • Desindustrialización masiva • Pobreza estructural</div></div>
+    </article>
+
+    <!-- 3. MADRES DE PLAZA DE MAYO -->
+    <article class="tema-card">
+        <h2>Madres de Plaza de Mayo</h2>
+        <p class="texto-largo">En medio del silencio impuesto por el terror, un grupo de mujeres desafió al régimen con la fuerza de la maternidad convertida en lucha política. Las Madres de Plaza de Mayo comenzaron a reunirse en abril de 1977 para reclamar por el paradero de sus hijos secuestrados. Ante la prohibición de agruparse en la vía pública, los militares las llamaron "las locas", pero ellas respondieron caminando en círculos alrededor de la Pirámide de Mayo, dando origen a las históricas marchas de los jueves. El pañuelo blanco en sus cabezas, que originalmente eran los pañales de tela de sus hijos, se convirtió en el símbolo universal de resistencia y paz. Su búsqueda no se detuvo ante las amenazas, los secuestros (como el de Azucena Villaflor) ni la indiferencia internacional. Las Madres transformaron el dolor individual en una demanda colectiva de Verdad y Justicia, logrando que el mundo pusiera los ojos sobre las violaciones sistemáticas a los derechos humanos en Argentina. Con el tiempo, su lucha se diversificó, pero su esencia permaneció intacta: la socialización de la maternidad y la convicción de que los hijos no mueren mientras sus ideales sigan vivos. Hoy son un referente ético mundial, recordándonos que incluso en las horas más oscuras, la persistencia de la memoria es la herramienta más poderosa contra el olvido y la impunidad de los poderosos.</p>
+        <div class="carousel-box">
+            <button class="btn-nav" onclick="slide('track3', -1)">&#10094;</button>
+            <div class="track-container"><div class="track" id="track3"></div></div>
+            <button class="btn-nav" onclick="slide('track3', 1)">&#10095;</button>
+        </div>
+        <div class="video-container"><a href="https://www.youtube.com/watch?v=NckeAj0oPhg" target="_blank" class="video-link">TESTIMONIO DE VALOR: LAS RONDAS DE LOS JUEVES</a></div>
+        <div class="marquesina-container"><div class="marquesina-texto">Pañuelos Blancos • Azucena Villaflor • 45 años de lucha incansable</div></div>
+    </article>
+
+    <!-- 4. LOS DESAPARECIDOS -->
+    <article class="tema-card">
+        <h2>Los Desaparecidos</h2>
+        <p class="texto-largo">La desaparición forzada de personas fue la técnica central del terrorismo de Estado en Argentina, diseñada para sembrar la parálisis social y evitar la responsabilidad legal. Ser un "desaparecido" significaba entrar en un limbo jurídico y existencial: la persona era secuestrada, torturada en centros clandestinos de detención y luego asesinada sin que quedara registro oficial. Como dijo cínicamente el dictador Videla: "no tienen entidad, no están ni muertos ni vivos, están desaparecidos". El número de 30.000 desaparecidos simboliza una herida abierta en el tejido social que abarca a obreros, estudiantes, intelectuales, religiosos y cualquier ciudadano que cuestionara el orden impuesto. Este método no solo eliminó físicamente a una generación de militantes, sino que buscó borrar sus huellas y destruir a sus familias a través de la incertidumbre perpetua. Dentro de esta tragedia, el robo de bebés nacidos en cautiverio representó el nivel más extremo de crueldad, privando a cientos de niños de su identidad. La figura del desaparecido es el eje de la demanda de justicia en Argentina; es la presencia de una ausencia que exige respuesta. La lucha por la identificación a través del Equipo Argentino de Antropología Forense y la restitución de nietos por parte de las Abuelas de Plaza de Mayo son los procesos que intentan dar cierre a este duelo nacional que todavía busca verdad.</p>
+        <div class="carousel-box">
+            <button class="btn-nav" onclick="slide('track4', -1)">&#10094;</button>
+            <div class="track-container"><div class="track" id="track4"></div></div>
+            <button class="btn-nav" onclick="slide('track4', 1)">&#10095;</button>
+        </div>
+        <div class="video-container"><a href="https://www.youtube.com/watch?v=q9-o6xMVvo0" target="_blank" class="video-link">IDENTIDAD: LA BÚSQUEDA DE LOS NIETOS</a></div>
+        <div class="marquesina-container"><div class="marquesina-texto">Presencia de una ausencia • Abuelas de Plaza de Mayo • Restitución</div></div>
+    </article>
+
+    <!-- 5. CRÍMENES DE LESA HUMANIDAD -->
+    <article class="tema-card">
+        <h2>Crímenes de Lesa Humanidad</h2>
+        <p class="texto-largo">Los crímenes de lesa humanidad cometidos durante la dictadura se caracterizaron por ser ataques sistemáticos y generalizados contra la población civil. Estos delitos, que incluyen el secuestro, la tortura, el asesinato, la violación y el robo de bienes, son imprescriptibles según el derecho internacional, lo que significa que pueden ser juzgados sin importar cuánto tiempo haya pasado. Argentina fue pionera con el histórico Juicio a las Juntas en 1985, un hito donde un tribunal civil juzgó a los comandantes militares. Sin embargo, el proceso sufrió retrocesos con las leyes de Obediencia Debida y Punto Final, y los indultos de los años 90. Recién en 2003, con la anulación de estas leyes, se reabrieron los juicios en todo el país. Los testimonios de los sobrevivientes en las audiencias públicas han permitido reconstruir el funcionamiento de los más de 500 centros clandestinos de detención que funcionaron en territorio nacional, como la ESMA, La Perla o el Campito. Estos juicios no solo buscan el castigo a los culpables, sino que funcionan como una reparación social, estableciendo una verdad jurídica oficial sobre lo ocurrido. La condena a civiles y cómplices eclesiásticos y judiciales en los últimos años demuestra que la justicia es integral. Es un compromiso del Estado argentino garantizar que estos procesos continúen para que la impunidad no sea nunca más una opción en nuestra democracia.</p>
+        <div class="carousel-box">
+            <button class="btn-nav" onclick="slide('track5', -1)">&#10094;</button>
+            <div class="track-container"><div class="track" id="track5"></div></div>
+            <button class="btn-nav" onclick="slide('track5', 1)">&#10095;</button>
+        </div>
+        <div class="video-container"><a href="https://www.youtube.com/watch?v=TABnbDcT3xk" target="_blank" class="video-link">HITO JUDICIAL: EL JUICIO A LAS JUNTAS</a></div>
+        <div class="marquesina-container"><div class="marquesina-texto">Centros Clandestinos de Detención • ESMA • Imprescriptibilidad</div></div>
+    </article>
+
+    <!-- 6. NUNCA MÁS -->
+    <article class="tema-card">
+        <h2>El Mensaje: Nunca Más</h2>
+        <p class="texto-largo">El "Nunca Más" es mucho más que un lema; es el pacto fundacional de la democracia argentina recuperada en 1983. El título del informe de la CONADEP (Comisión Nacional sobre la Desaparición de Personas) resume el rechazo absoluto de la sociedad a la violencia estatal y al quiebre de las instituciones. Este mensaje implica un compromiso ético y pedagógico: educar a las nuevas generaciones en el respeto por los derechos humanos y la resolución democrática de los conflictos. Mantener viva la memoria es un ejercicio activo que evita que el pasado se repita bajo nuevas formas de autoritarismo o exclusión. En un mundo donde los discursos de odio y el negacionismo suelen resurgir, el "Nunca Más" se levanta como una barrera de defensa de la dignidad humana. Recordar el 24 de marzo no es vivir en el pasado, sino construir un presente donde la libertad y la justicia no sean privilegios, sino derechos garantizados para todos. La democracia argentina, con todas sus deudas pendientes en materia económica y social, se sostiene sobre esta convicción profunda de que nunca más el Estado debe ser utilizado como un instrumento de muerte. El ejercicio de la memoria colectiva nos permite transformar el horror en conciencia ciudadana, asegurando que el futuro de nuestra nación se escriba siempre con respeto a la vida y soberanía del pueblo.</p>
+        <div class="carousel-box">
+            <button class="btn-nav" onclick="slide('track6', -1)">&#10094;</button>
+            <div class="track-container"><div class="track" id="track6"></div></div>
+            <button class="btn-nav" onclick="slide('track6', 1)">&#10095;</button>
+        </div>
+        <div class="video-container"><a href="https://www.youtube.com/watch?v=Lxh5hjeQqCA" target="_blank" class="video-link">PACTO DEMOCRÁTICO: INFORME CONADEP</a></div>
+        <div class="marquesina-container"><div class="marquesina-texto">Democracia para Siempre • Memoria Colectiva • Nunca Más es Hoy</div></div>
+    </article>
+
+</div>
+
+<footer>
+    <span class="linea-1">Día Nacional de la Memoria por la Verdad y la Justicia • 24 de Marzo · Nunca Más</span>
+    <span class="linea-2">Escuela de Educación Secundaria Técnica (EEST) N°3 de Lanús - ISLAS MALVINAS</span>
+    <span class="linea-3">© 2026 — Memoria Colectiva para el Futuro</span>
+</footer>
+
+<div id="modal" class="modal" onclick="this.style.display='none'">
+    <img id="imgZoom" src="">
+</div>
+
+<script>
+    const secciones = [
+        { id: 'track1', folder: 'causas' },
+        { id: 'track2', folder: 'consecuencias' },
+        { id: 'track3', folder: 'madres' },
+        { id: 'track4', folder: 'desaparecidos' },
+        { id: 'track5', folder: 'crimenes' },
+        { id: 'track6', folder: 'nuncamas' }
+    ];
+
+    secciones.forEach(sec => {
+        const track = document.getElementById(sec.id);
+        if(track){
+            for(let i=1; i<=20; i++) {
+                const imgPath = `${sec.folder}/${i}.jpg`;
+                track.innerHTML += `
+                    <div class="img-item" onclick="zoom('${imgPath}')">
+                        <img src="${imgPath}" onerror="this.src='https://placeholder.com{i}'">
+                    </div>`;
+            }
+        }
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelector('.marquesina-texto').classList.add('animate-scroll');
+            }
+        });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.marquesina-container').forEach(m => observer.observe(m));
+
+    let positions = { track1:0, track2:0, track3:0, track4:0, track5:0, track6:0 };
+    function slide(id, dir) {
+        const track = document.getElementById(id);
+        const cardWidth = track.children.offsetWidth + 15;
+        const maxScroll = track.scrollWidth - track.parentElement.offsetWidth;
+        positions[id] += dir;
+        let translate = positions[id] * cardWidth;
+        if(translate < 0) { translate = 0; positions[id] = 0; }
+        if(translate > maxScroll) { translate = maxScroll; positions[id] = Math.ceil(maxScroll / cardWidth); }
+        track.style.transform = `translateX(${-translate}px)`;
+    }
+
+    function zoom(src) { 
+        document.getElementById('modal').style.display = 'flex'; 
+        document.getElementById('imgZoom').src = src; 
+    }
+</script>
+
+</body>
+</html>
